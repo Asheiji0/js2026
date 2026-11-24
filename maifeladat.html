@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <label for="bekeres">elso</label>
+        <input type="number" id="bekeres">
+        <button type="button" onclick="haromszog()">Küld</button>
+
+        <div id="szamok"></div>
+
+        <h3>Számhármas mennyisege:</h3>
+        <table style="border: 1px solid black;"> 
+            <tr>
+                <td>
+                    <table id="osszes" style="border: 1px solid black;">
+                    <th>bekert szamharmas</th>
+                </td>
+
+        </table>
+
+     
+            <td>
+                <table id="leheteHaromszog" style="border: 1px solid black;">
+                <th>haromszog?</th>
+            </td>
+
+   
+      </table>
+
+        <td>
+            <table id="derekszogu" style="border: 1px solid black;">
+            <th>derekszogu</th>
+        </td>
+
+
+
+    </table>
+
+        <td>
+            <table id="keruletTerulet" style="border: 1px solid black;">
+            <th>Kerulet , terulet</th>
+        </td>
+            </tr>
+</table>
+
+
+
+
+
+        <script>
+            function random(){
+
+                return Math.floor(Math.random() * 100);
+
+            }
+
+            const szamok = [];
+            function haromszog()
+            {
+
+                let bekeres = parseInt(document.getElementById("bekeres").value);
+
+                for(let k=0;k< bekeres;k++){
+                    
+                    for(let i = 0; i < 3;i++)
+            {
+
+                szamok.push(random());
+
+
+            }
+            console.log(szamok);
+            }
+
+            }
+
+                document.getElementById("osszes").innerHTML =szamok;
+
+
+                </script>
+
+                
+            
+
+    <!--haromszogekrol kell kideriteni hogy:
+    
+    kell urlap aol megmondjuk hogy a rendszerben hany darab haromszog legyen 
+    harom szam sorsolása 0-99ig random 
+    a sorlsolásra kulon fuggvenyt ami kulon sorsol???
+    kigyujti az adatokat
+    egy tablazaton belul tobb kissebb tablazat
+    az elso oszlopban az osszes szam harmas adata
+    aztan zold nszinu legyen a szovege annak a sornak ehol lehet haromszog, piros ahol nem.
+    ennek eldontesere is fuggveny ahol 3 szamot kapunk meg es visszaadja hogy igen lehet vagy nmem, nem lehet
+    masodik oszlopban azok a szam harmasok aminol lehet haromszoget csinalni 
+    barmely ket oldal osszege nagyob mint a harmadik = haromszog
+    a harmadik oszlopban - keressetek meg h van e derekszogu es ha van akkor a derekszogu harmasok jelenjenek meg ott
+    negyedik oszlopnal mindegyik szam harmas melle amelyekbol lehet haromszoget,es a terulet es a keruletuk legyen melle kiszamolva
+//let HaromszogSzam = document.getElementById("HaromszogSzam").value
+               // szam=parseInt(szam);
+
+
+    -->
+</body>
+</html>
