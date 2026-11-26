@@ -72,15 +72,88 @@
         //haromszogek kivalogatasa
 
         const joHaromszogek = [];
+      
+        
         for(let i =0;i < szamharmasok.length;i++)
         {
             if(haromszogE(szamharmasok[i]))
                 {  
                     joHaromszogek.push(szamharmasok[i]);
                 }
+               
+
+                
+        }
+        
+            console.log(joHaromszogek);
+        tabla = tablaKiir(joHaromszogek);
+        //console.log(tabla);
+        //torles
+        document.getElementById("cella2").innerHTML = "";
+        //cim ujra felirasa
+        document.getElementById("cella2").innerHTML += "<h2>Minden haromszog</h2>";
+        //adatok beillesztese
+        document.getElementById("cella2").innerHTML += tabla;
         }
 
+
+
+        function derekszogek(){
+
+             let beSzam = parseInt(document.getElementById("szam").value)
+
+            //console.log(beSzam)
+            szamharmasok = [];
+            for(let i = 0;i < beSzam ; i++)
+        {
+            szamharmasok.push(haromSzam());
         }
+
+        //console.log(szamharmasok)
+        let tabla = tablaKiir(szamharmasok);
+        //console.log(tabla);
+        //torles
+        document.getElementById("cella1").innerHTML = "";
+        //cim ujra felirasa
+        document.getElementById("cella1").innerHTML += "<h2>Minden szam</h2>";
+        //adatok beillesztese
+        document.getElementById("cella1").innerHTML += tabla;
+        
+        //haromszogek kivalogatasa
+
+        const joHaromszogek = [];
+      
+        
+        for(let i =0;i < szamharmasok.length;i++)
+        {
+            if(haromszogE(szamharmasok[i]))
+                {  
+                    joHaromszogek.push(szamharmasok[i]);
+                }
+               
+
+                
+        }
+        
+            console.log(joHaromszogek);
+        tabla = tablaKiir(joHaromszogek);
+        //console.log(tabla);
+        //torles
+        document.getElementById("cella2").innerHTML = "";
+        //cim ujra felirasa
+        document.getElementById("cella2").innerHTML += "<h2>Minden haromszog</h2>";
+        //adatok beillesztese
+        document.getElementById("cella2").innerHTML += tabla;
+        }
+
+
+
+        
+        
+
+
+
+        
         //[1-99]
         function randomSzam()
         {
