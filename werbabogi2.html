@@ -6,9 +6,9 @@
     <title>Document</title>
 </head>
 <body>
-     <label for="aoldal">A téglalap A oldalának hossza legyen:</label><br>
+     <label for="bekeres1">A téglalap A oldalának hossza legyen:</label><br>
         <input type="number" id="bekeres1"><br>
-           <label for="boldal">A téglalap B oldalának hossza legyen:</label><br>
+           <label for="bekeres2">A téglalap B oldalának hossza legyen:</label><br>
                 <input type="number" id="bekeres2"><br><br>
 
                 
@@ -18,25 +18,39 @@
 
 
         <h3>Eltarolás</h3>
-        <table style="border: 1px solid papayawhip;"> 
+       <table id="tabla1" style="border: 1px solid pink;">
+        <header></header>
             <tr>
                 <td>
-                    <table id="tabla1" style="border: 1px solid pink;"">
                     <th>A bekért számaink:</th>
+                    <th id="th1"></th>
                 </td>
         </table>
 
 
         
     <script>
-        const tomb = []
+        const bekerttabla = [];
 
         function bekert()
         {
         let sz1 = parseInt(document.getElementById("bekeres1").value);
         let sz2 = parseInt(document.getElementById("bekeres2").value);
-        tomb.push(sz1,sz2);
+        document.getElementById("th1").innerHTML = (sz2 , sz1);
+        console.log(sz1,sz2)
+        bekerttabla.push(sz1,sz2);
         }
+        
+
+       const kerulet = 2 * (sz1+sz2);
+        console.log (kerulet);
+
+        const terulet = sz1 * sz2;
+        console.log(terulet);
+
+        oldalak.push(sz1, sz2, kerulet, terulet);
+
+       
 
 
 

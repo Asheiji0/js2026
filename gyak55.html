@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    </table>
+
+      <div>Páros szamok:<span id="parosd"></span></div></span>
+        <div>Páratlan szamok:<span id="paratland"></span></div></span>
+            <div><span id="legnagyobbd"></span></div></span>
+
+        <script>
+            const szamok = [1,2,5,6,4,2,15,1222,1956,111,-2,-3,85,2,6,4,15,15,15,15,0,1221]
+            const paros = []
+            const paratlan = []
+       
+            for (let i =0 ; i <= szamok.length; i++){
+
+            if (szamok[i]  % 2 === 0)
+            {
+
+                paros.push (szamok[i])
+
+
+            } 
+            
+            else {
+
+                {
+                    paratlan.push (szamok[i])
+                }
+
+            }
+
+             let legnagyobbd= -1;
+            for(let i=0;i<szamok.length;i++)
+            {
+                if(szamok[i]>legnagyobbd)
+                {
+                    legnagyobbd = szamok[i];
+          
+                }
+
+            }
+           
+            }
+
+            document.getElementById("parosd").innerHTML = " " + paros.length;
+            document.getElementById("paratland").innerHTML = " " + paratlan.length;
+            document.getElementById("legnagyobbd").innerHTML = "A legnagyobb elem a " + legnagyobbd+ ". helyen áll.";
+        </script>
+</body>
+</html>
+<!-- tomb letrehozasa "szamok"
+ szetvalogatas paros es paratlan elemekkel
+ majd jelenitsuk meg hany paros es hany paratlan elem van
+ -->
