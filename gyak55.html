@@ -35,22 +35,38 @@
 
             }
 
-             let legnagyobbd= -1;
-            for(let i=0;i<szamok.length;i++)
-            {
-                if(szamok[i]>legnagyobbd)
-                {
-                    legnagyobbd = szamok[i];
-          
-                }
-
-            }
+            
            
             }
 
+            let legnagyobbSzam = -1;
+            for(let i=0;i<szamok.length;i++)
+            {
+                if(szamok[i]>legnagyobbSzam)
+                {
+                    legnagyobbSzam = szamok[i];
+          
+                }
+
+                
+
+            }
+
+            let keresettindex = -1;
+            for(let i = 0;i<szamok.length;i++)
+            {
+                if(szamok[i] === legnagyobbSzam)
+                    {
+                        keresettindex = i;
+                    }
+               
+            }
+
+
+
             document.getElementById("parosd").innerHTML = " " + paros.length;
             document.getElementById("paratland").innerHTML = " " + paratlan.length;
-            document.getElementById("legnagyobbd").innerHTML = "A legnagyobb elem a " + legnagyobbd+ ". helyen áll.";
+            document.getElementById("legnagyobbd").innerHTML = "A legnagyobb elem a " + legnagyobbSzam + " " + keresettindex + ". helyen áll.";
         </script>
 </body>
 </html>
