@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="magassag()">Magasság:</button>
+    <button onclick="sulyos()">Tömeg:</button>
+    <button onclick="nev()">Név:</button>
+    <button onclick="minden()">Mind:</button>
+
+    <script>
+
+    const adatok = [
+        [183,77,"Jani"],
+        [156,40,"Janka"],
+        [171,65,"Karol"],
+        [157,87,"Károly"],
+        [189,86,"Júlia"],
+        [134,35,"Dávid"],
+        [178,55,"Lajos"],
+        [167,67,"Antal"],
+        [152,60,"Zoltán"],
+        [173,77,"Jakabfi"],
+        [165,44,"Lilla"],
+        [150,70,"Álmos"]];
+
+
+        console.log(adatok);
+
+        function magassag(){
+           // console.log("HAYO><")
+ 
+            const magassagtabla = [] 
+                for(let i=0;i< adatok.length;i++){
+                    
+                    magassagtabla.push(adatok[i][0]);
+                    
+                }
+                console.log(magassagtabla)
+        }
+
+        function sulyos(){
+             const sulytabla = [] 
+                for(let i=0;i< adatok.length;i++){
+                    
+                    sulytabla.push(adatok[i][1]);
+                    
+                }
+                console.log(sulytabla)
+
+        }
+
+        function nev(){
+            const nevtabla = [] 
+                for(let i=0;i< adatok.length;i++){
+                    
+                    nevtabla.push(adatok[i][2]);
+                    
+                }
+                console.log(nevtabla)
+        }
+
+
+        function minden(){
+
+            const mindentabla = [] 
+                for(let i=0;i< adatok.length;i++){
+                    
+                    mindentabla.push(adatok[i][2],adatok[i][1],adatok[i][0]);
+                    
+                }
+                console.log(mindentabla)
+        }
+
+
+
+        function tabalakeszit(tabalaadatok){
+            let vissza = "<table>"
+
+                        for(let i=0;i<tabalaadatok.length;i++)
+                        {
+                            vissza += "<tr>"
+                                for(let k=0;k<tabalaadatok[i].length;k++)
+                                {
+                                    vissza += "<td>"
+                                        vissza += tabalaadatok[i][k]
+                                    vissza += "</td>"
+                                }
+                            vissza += "</tr>"
+
+                        }
+                vissza += "</table>"
+
+
+        }
+    </script>
+
+
+
+
+
+
+    <!--
+    keszitsetek egy olyan tombot aminek az elemei szinten tombok
+    emberek adatainak tarolasara
+    1magassag
+    2.suly
+    3név
+    legalabb 10 ember
+    adattottomb const adatok neven = [[183,77,"Jani"][4,5,6][]];
+    -->
+</body>
+</html>
