@@ -1,15 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+<h1>Emberek informacioi</h1>
 <body>
-    <button onclick="magassag()">Magasság:</button>
-    <button onclick="sulyos()">Tömeg:</button>
-    <button onclick="nev()">Név:</button>
-    <button onclick="minden()">Mind:</button>
+    
+    <div class="btn-group">
+    <button type="button" onclick="szinek('primary')" class="btn btn-primary">Primary</button>
+    <button type="button" onclick="szinek('secondary')"class="btn btn-secondary">Secondary</button>
+    <button type="button" onclick="szinek('success')"class="btn btn-success">Success</button>
+    <button type="button" onclick="szinek('info')"class="btn btn-info">Info</button>
+    <button type="button" onclick="szinek('warning')"class="btn btn-warning">Warning</button>
+    <button type="button" onclick="szinek('danger')"class="btn btn-danger">Danger</button>
+    <button type="button" onclick="szinek('dark')"class="btn btn-dark">Dark</button>
+    <button type="button" onclick="szinek('light')"class="btn btn-light">Light</button>
+    <button type="button" onclick="szinek('link')"class="btn btn-link">Link</button>
+    <br><br>
+    
+    </div>
+
+
+    <button class="btn btn-outline-secondary pt-5 m-4"  onclick="magassag()">Magasság:</button>
+    <button class="btn btn-warning pb-5 m-5" onclick="sulyos()">Tömeg:</button>
+    <button class="btn btn-outline-info p-5" onclick="nev()">Név:</button>
+    <button class="btn btn-dark ps-5" onclick="minden()">Mind:</button>
+
+
+    <div id="tabla2"></div><br>
+    <div id="tabla"></div><br>
+    <div id="tabla3"></div><br>
+    <div id="tabla4"></div><br>
+    <div class="container mt-3">
+ 
 
     <script>
 
@@ -28,7 +56,7 @@
         [150,70,"Álmos"]];
 
 
-        console.log(adatok);
+        //console.log(adatok);
 
         function magassag(){
            // console.log("HAYO><")
@@ -36,31 +64,42 @@
             const magassagtabla = [] 
                 for(let i=0;i< adatok.length;i++){
                     
-                    magassagtabla.push(adatok[i][0]);
+                    magassagtabla.push([adatok[i][2],adatok[i][0]]);
                     
                 }
                 console.log(magassagtabla)
+                let tablahtml2 = tabalakeszit(magassagtabla)
+                console.log(tablahtml2)
+                document.getElementById("tabla2").innerHTML =tablahtml2
         }
-
+       
         function sulyos(){
+
              const sulytabla = [] 
                 for(let i=0;i< adatok.length;i++){
                     
-                    sulytabla.push(adatok[i][1]);
+                    sulytabla.push([adatok[i][2],adatok[i][1]]);
+               
                     
                 }
                 console.log(sulytabla)
-
+                let tablahtml = tabalakeszit(sulytabla)
+                console.log(tablahtml)
+                document.getElementById("tabla").innerHTML =tablahtml
+                
         }
 
         function nev(){
             const nevtabla = [] 
                 for(let i=0;i< adatok.length;i++){
                     
-                    nevtabla.push(adatok[i][2]);
+                    nevtabla.push([adatok[i][2]]);
                     
                 }
                 console.log(nevtabla)
+                let tablahtml3 = tabalakeszit(nevtabla)
+                console.log(tablahtml3)
+                document.getElementById("tabla3").innerHTML = tablahtml3
         }
 
 
@@ -69,20 +108,25 @@
             const mindentabla = [] 
                 for(let i=0;i< adatok.length;i++){
                     
-                    mindentabla.push(adatok[i][2],adatok[i][1],adatok[i][0]);
+                    mindentabla.push([adatok[i][2],adatok[i][1],adatok[i][0]]);
                     
                 }
                 console.log(mindentabla)
+                let tablahtml4 = tabalakeszit(mindentabla)
+                console.log(tablahtml4)
+                document.getElementById("tabla4").innerHTML = tablahtml4
         }
 
 
 
         function tabalakeszit(tabalaadatok){
-            let vissza = "<table>"
+            console.log(tabalaadatok)
+            let vissza = '<table id= "tablaSzines" class="table">'
 
                         for(let i=0;i<tabalaadatok.length;i++)
                         {
                             vissza += "<tr>"
+                                console.log(tabalaadatok[i])
                                 for(let k=0;k<tabalaadatok[i].length;k++)
                                 {
                                     vissza += "<td>"
@@ -93,9 +137,26 @@
 
                         }
                 vissza += "</table>"
+                return vissza;
 
 
         }
+
+        function szinek(szin){
+            //console.log(szin)
+            let elem = document.getElementById("tablaSzines")
+            elem.classList.add("table-" + szin)
+
+
+            let elem2 = document.getElementById("tablaSzines")
+            elem2.classList.add("table-" + szin)
+
+
+            console.log(elem)
+            console.log(elem2)
+
+        }
+
     </script>
 
 
