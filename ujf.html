@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="container">
+            <div class="row">
+
+                <div class="col-lg-4 col-12">
+                    <label for="a1">a <sub>1</sub></label> 
+                </div>
+               
+                <div class="col-lg-8 col-12">
+                    <input type="number" id="a1" class="form-control">
+                </div>
+                
+                <br>
+                <div class="col-lg-4 col-12">
+                    <label for="q">q</label>
+                </div>
+                
+                <div class="col-lg-8 col-12">
+                   <input type="number" id="p" class="form-control"> 
+                </div>
+                
+                <div class="col-lg-4 col-12">
+                    <button type="button" class="btn btn-outline-info" onclick="csinald()">gombocska</button>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <h2>
+                    Eredmeny
+                </h2>
+
+                <div class="col-3">
+                    <h3>
+                        Első öt elem
+                    </h3>
+                    <ol id="elso"></ol>
+                </div>
+
+                
+
+
+
+            </div>
+    </div>
+
+        <div id="szamok"></div>
+        
+
+
+    <script>
+        function csinald(){
+            console.log("hello")
+            const adatok = []
+            let sz1 = parseInt(document.getElementById("a1").value)
+            let sz2 = parseInt(document.getElementById("q").value)
+            adatok.push(sz1,sz2)
+            console.log(adatok)
+            for (let i=0;i<5;i++)
+            {
+                adatok.push(adatok[i]*sz2)
+
+            }
+            console.log(adatok)
+
+        }
+
+    </script>
+    <!--egy urlapot csinalni amiben 2 szamot kell bekerni
+    sobozt  eredmeny megjelenitsevel row ala egy row divet
+    tombbe legenerlani a mertnai sorozta elso 5 elemet es kiiratni az elso ot helyere
+
+
+    -->
+</body>
+</html>
